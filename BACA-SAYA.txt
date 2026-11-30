@@ -1,0 +1,25 @@
+PANDUAN SINGKAT UNDANGAN DIGITAL LIA & ANDRE
+
+ISI PAKET
+- index.html  : halaman undangan
+- config.js   : tempat mengisi alamat Google Sheet (Web App Apps Script)
+- lagu.mp3    : musik latar
+- foto/       : semua gambar (nama file jangan diubah)
+- apps-script-google-sheet.gs : kode untuk Google Sheet
+
+LANGKAH
+1. Google Sheet: buat sheet, ganti nama tab menjadi RSVP, baris 1: Waktu | Nama | Kehadiran | Jumlah | Ucapan.
+2. Ekstensi > Apps Script, tempel isi apps-script-google-sheet.gs, lalu Deploy > New deployment > Web app,
+   Execute as: Me, Who has access: Anyone. Salin URL berakhiran /exec.
+   (Jika kode diubah, Deploy > Manage deployments > pensil > New version > Deploy.)
+3. Buka config.js dengan Notepad, ganti GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT dengan URL tadi. Simpan.
+4. Unggah ISI folder ini ke repository GitHub (Public): index.html, config.js, lagu.mp3, folder foto.
+   Settings > Pages > Deploy from a branch > main > / (root).
+5. Alamat: https://USERNAME.github.io/NAMA-REPO/
+   Nama tamu: tambahkan di akhir link, contoh .../NAMA-REPO/#Budi-Santoso
+
+MENGGANTI NANTI
+- Rekening / teks : edit index.html (cari nomor lama; ada 2 tempat per nomor).
+- Foto            : unggah foto baru dengan nama file yang sama ke folder foto.
+- Lagu            : unggah lagu.mp3 baru.
+Rekening saat ini: BRI 540201021269531 (Kamelia), BNI 1759522290 (Andre Fauzan Nasution).

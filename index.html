@@ -23,8 +23,8 @@ section{padding:72px 22px;text-align:center;position:relative}
 /* cover */
 #cover{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:0;background:radial-gradient(circle at 50% 30%,#7a1526,var(--deep) 70%)}
 #cover .mid{padding:12px 22px;flex:1;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-.house{width:min(300px,78vw,28vh)}.house *{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease forwards}
-.house *:nth-child(2){animation-delay:.5s}.house *:nth-child(3){animation-delay:1s}.house *:nth-child(4){animation-delay:1.3s}.house *:nth-child(5){animation-delay:1.7s}.house *:nth-child(6){animation-delay:2s}.house *:nth-child(7){animation-delay:2.2s}.house *:nth-child(8){animation-delay:2.4s}
+.hias{height:min(30vh,230px);width:auto;max-width:92vw}.hias path{fill:rgba(217,169,79,0);stroke:var(--gold);stroke-width:1.3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease forwards,fillin 1.6s ease forwards}
+@keyframes fillin{to{fill:rgba(217,169,79,.88)}}@keyframes fillk{to{fill:rgba(16,4,8,.96)}}.hias .bk{animation-name:draw,fillk}
 @keyframes draw{to{stroke-dashoffset:0}}
 #cover h1{font-size:clamp(2.8rem,min(17vw,11vh),5.6rem)}
 .sub{letter-spacing:.18em;font-size:.95rem;opacity:.85}
@@ -40,8 +40,8 @@ section{padding:72px 22px;text-align:center;position:relative}
 .nm{font-size:2.5rem}.par{font-size:1rem;opacity:.85}
 .amp{font-family:'Pinyon Script';font-size:3.4rem;color:var(--gold);margin:18px 0}
 /* house photo */
-.hp{height:360px;overflow:hidden;position:relative}
-.hp img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+.hp{max-width:560px;margin:0 auto;height:min(78vh,640px);overflow:hidden;position:relative}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;object-position:50% 40%;object-position:50% 40%;animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.18) translateX(-3%)}}
 .hp div{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px;background:linear-gradient(transparent 35%,var(--deep))}
 .hp .script{font-size:2.4rem}
@@ -63,26 +63,18 @@ section{padding:72px 22px;text-align:center;position:relative}
 form{display:grid;gap:12px;text-align:left;margin-top:20px}
 input,select,textarea{width:100%;padding:12px;font:inherit;background:#fffaf0;border:1px solid var(--red);color:var(--ink);border-radius:2px}
 label{font-size:.95rem}
+.wish{background:#fffaf0;border:1px solid var(--red);padding:12px 14px;margin:10px 0;text-align:left;color:var(--ink)}.wish p{margin-top:4px}.tag{font-size:.8rem;border:1px solid var(--gold);padding:0 8px;margin-left:6px;color:var(--red)}#wl{max-height:420px;overflow-y:auto;margin-top:14px}
 .fam{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:1rem;margin-top:14px}
-#mu{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--mar);color:var(--gold);font-size:1.3rem;cursor:pointer;z-index:40;display:none}
+#mu{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);background:var(--mar);color:var(--gold);font-size:1.3rem;cursor:pointer;z-index:40;display:none}
 #mu.spin{animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--gold);color:var(--deep);padding:8px 18px;z-index:60;display:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,.p{clip-path:none;opacity:1;transform:none}.house *{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,.p{clip-path:none;opacity:1;transform:none}.hias path{stroke-dashoffset:0;fill:rgba(217,169,79,.88)}}
 </style></head><body class="lock">
 
 <section id="cover" aria-label="Sampul">
  <div class="band bA"></div>
  <div class="mid">
-  <svg class="house" viewBox="0 0 300 190" aria-hidden="true">
-   <path pathLength="1" d="M128 22C120 14 112 8 104 6M172 22C180 14 188 8 196 6"/>
-   <path pathLength="1" d="M150 20L44 122M150 20L256 122"/>
-   <path pathLength="1" d="M30 138L44 122H256L270 138Q150 124 30 138"/>
-   <path pathLength="1" d="M96 112L112 96L128 112L144 96L156 96L172 112L188 96L204 112M150 48L100 100M150 48L200 100"/>
-   <path pathLength="1" d="M62 138V172M238 138V172M62 172H238"/>
-   <path pathLength="1" d="M100 138V172M150 138V172M200 138V172"/>
-   <path pathLength="1" d="M138 172H162M134 178H166M130 184H170"/>
-   <path pathLength="1" d="M70 124H230"/>
-  </svg>
+  <svg class="hias" viewBox="0 0 1486 955" aria-hidden="true"><path class="bk" pathLength="1" style="animation-delay:2.8s,4.6s" d="M655 231L635 212L617 200L577 183L518 173L462 175L414 187L371 207L348 223L329 242L313 271L300 285L278 297L258 300L238 297L220 288L201 268L191 263L163 258L141 259L116 263L86 273L54 290L20 317L5 324L-14 326L-15 344L5 347L20 354L44 374L66 396L91 428L106 442L116 458L121 476L121 492L113 529L113 550L121 575L120 598L110 621L74 729L50 783L49 793L58 799L73 803L97 803L117 806L132 813L147 826L155 829L170 827L178 821L199 812L236 810L246 806L253 800L241 773L228 734L209 653L206 619L214 595L236 565L252 551L268 544L306 519L361 493L389 483L419 478L434 463L452 454L479 451L494 446L505 445L525 448L543 457L570 481L606 490L612 489L599 473L591 455L585 433L585 417L593 393L610 373L620 367L623 351L635 330L651 316L659 299L672 282L667 251Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:2.8s,5.0s" d="M110 621L89 688L64 754L50 783L49 793L64 801L89 804L98 801L101 785L104 781L115 780L146 785L148 793L139 807L139 816L147 826L155 829L167 828L177 822L180 816L180 808L171 790L182 785L204 785L207 806L212 810L236 810L249 804L253 798L242 776L228 734L203 620L200 618L193 620L122 618Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:2.9s,5.0s" d="M207 515L195 523L193 537L202 549L216 550L227 539L227 527L217 516Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.0s,5.0s" d="M117 506L113 529L115 556L123 568L144 586L172 599L195 602L213 596L229 576L205 573L165 555L142 537Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.1s,5.0s" d="M789 489L786 500L775 517L764 527L746 537L720 541L708 539L684 528L682 529L700 550L711 558L725 563L743 563L753 560L771 550L784 535L792 515Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.2s,5.0s" d="M378 487L348 493L301 512L286 522L267 544L319 512Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.3s,5.0s" d="M726 464L716 471L712 486L715 495L720 500L732 502L742 494L745 487L745 477L739 467Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.4s,5.0s" d="M269 434L259 442L257 457L266 471L276 473L286 466L288 449L279 436Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.5s,5.0s" d="M165 435L154 445L152 452L154 464L164 474L181 474L192 463L193 449L184 437L177 434Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:2.8s,5.0s" d="M471 410L458 418L455 423L454 434L462 447L471 451L479 451L492 443L496 428L495 423L488 414L479 410Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:2.9s,5.0s" d="M303 369L298 386L302 416L311 438L333 465L348 476L366 483L384 484L419 478L419 476L406 472L386 460L366 441L355 426L340 390L339 367L342 358L325 360Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.0s,5.0s" d="M503 354L518 377L537 436L554 467L570 481L610 490L601 477L591 455L573 393L561 367L553 359L546 356Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.1s,5.0s" d="M579 358L620 367L617 352L612 346L604 342L594 342L587 345Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.2s,5.0s" d="M419 357L463 351L460 344L452 336L435 334L423 342Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.3s,5.0s" d="M629 282L619 294L620 310L626 318L632 321L644 321L651 316L655 309L655 295L646 283L641 281Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.4s,5.0s" d="M368 277L360 283L356 290L356 304L359 310L369 317L384 316L395 303L394 287L383 277Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:3.5s,5.0s" d="M201 268L179 260L153 258L116 263L91 271L69 281L34 305L12 329L7 337L7 344L44 374L66 396L94 431L97 431L107 420L121 410L149 398L183 396L196 400L195 342L198 308L204 271Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:2.8s,5.0s" d="M521 248L507 257L504 273L512 286L528 290L542 282L546 273L546 265L538 252L529 248Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:2.9s,5.0s" d="M312 296L340 272L382 247L426 231L480 222L524 222L577 231L609 242L633 254L654 269L669 284L671 284L672 279L669 258L662 240L641 217L617 200L577 183L556 178L518 173L481 173L450 177L414 187L378 203L356 217L324 249L318 264L317 281Z"/><path pathLength="1" fill-rule="evenodd" style="animation-delay:0.2s,2.2s" d="M1113 6L1104 34L1085 62L1098 79L1099 88L1094 101L1079 120L1055 103L1042 99L1028 101L1045 112L1071 141L1084 169L1084 177L1080 183L1072 184L1064 180L1056 171L1043 146L1033 138L1016 131L1012 124L1012 115L1016 107L1006 106L1005 87L982 54L978 62L969 71L967 78L951 93L951 96L957 99L967 110L969 118L965 119L959 115L943 112L921 125L911 137L916 156L909 157L903 151L898 160L882 174L889 183L889 190L882 192L874 200L874 210L865 219L856 221L837 236L843 243L845 251L843 253L836 251L825 236L827 223L820 221L810 223L802 228L789 245L785 257L784 272L771 278L760 296L760 300L767 306L766 318L759 325L750 345L772 358L779 351L792 346L783 325L775 317L775 305L780 299L779 292L782 289L789 290L795 298L796 332L804 347L801 326L803 325L802 312L805 292L801 281L792 271L796 258L802 252L811 251L826 262L843 267L847 274L856 276L857 287L834 290L823 297L813 309L807 328L812 351L808 355L807 364L800 376L800 382L804 390L811 394L820 392L827 382L827 375L819 364L821 361L845 383L842 397L844 415L830 438L844 449L844 462L830 485L832 490L844 496L844 506L829 531L834 536L841 538L843 542L835 557L836 568L840 574L850 580L860 570L863 559L855 539L868 532L854 507L853 499L855 494L867 488L853 462L853 448L865 440L865 436L852 415L855 398L860 402L904 464L914 481L916 489L916 505L907 519L902 522L891 522L884 517L882 518L881 531L887 547L880 565L883 585L882 602L866 627L870 633L878 635L882 640L882 654L862 687L866 692L879 695L882 699L882 712L876 717L860 745L861 749L871 753L878 753L881 757L881 770L874 778L859 805L866 812L876 813L881 817L881 828L872 837L857 862L859 867L876 871L881 875L880 886L869 901L866 919L873 935L887 949L901 937L908 925L909 909L905 898L895 884L895 876L900 871L911 870L919 865L903 835L895 828L895 816L897 814L912 811L917 807L901 776L895 770L895 757L899 753L909 752L916 748L902 719L894 710L896 698L914 689L894 654L894 640L898 635L910 629L894 601L897 563L921 582L945 594L960 598L963 602L962 621L956 631L957 637L962 641L962 665L950 684L962 691L962 702L953 716L952 724L954 732L967 748L980 734L983 726L983 719L974 702L973 694L983 686L984 682L972 662L975 650L973 641L978 636L978 629L973 619L972 603L974 601L990 602L1006 598L1038 582L1056 577L1074 578L1089 584L1115 610L1139 586L1162 577L1178 578L1191 582L1232 601L1242 603L1265 602L1267 604L1267 620L1262 628L1261 635L1266 640L1267 663L1255 684L1266 691L1267 701L1257 716L1256 726L1263 739L1272 748L1286 730L1287 719L1278 702L1278 693L1289 685L1277 663L1278 641L1283 635L1278 621L1277 601L1310 586L1340 564L1342 567L1340 578L1343 587L1342 601L1325 629L1341 639L1341 655L1321 689L1340 698L1341 711L1330 725L1319 748L1338 754L1341 760L1341 769L1335 774L1318 807L1324 811L1338 814L1341 820L1340 828L1330 838L1316 865L1337 872L1340 875L1340 885L1327 905L1326 922L1333 936L1348 949L1364 932L1369 917L1365 900L1355 886L1355 875L1358 872L1371 870L1378 866L1378 862L1363 836L1354 826L1354 817L1357 814L1369 812L1377 806L1361 777L1354 769L1354 758L1357 754L1369 752L1376 748L1361 719L1354 711L1354 699L1358 695L1369 693L1374 687L1354 654L1353 640L1369 630L1354 602L1353 576L1355 563L1350 549L1357 534L1357 519L1355 517L1348 522L1333 521L1322 505L1322 487L1330 468L1378 398L1381 415L1368 440L1380 448L1380 462L1366 488L1380 496L1380 507L1365 532L1377 537L1379 540L1373 551L1371 561L1375 572L1383 580L1386 580L1393 574L1398 564L1398 557L1391 539L1404 532L1390 505L1390 496L1402 490L1404 485L1390 462L1390 449L1401 442L1402 437L1390 416L1389 382L1396 374L1411 364L1412 366L1406 377L1410 390L1420 395L1430 388L1433 378L1425 364L1425 356L1421 352L1421 347L1427 332L1429 333L1429 347L1432 344L1436 330L1435 301L1438 294L1444 289L1449 290L1451 293L1450 299L1455 305L1454 318L1449 322L1438 346L1451 351L1457 357L1461 357L1467 351L1473 350L1480 345L1471 325L1463 317L1463 306L1470 300L1470 296L1462 281L1446 271L1446 259L1441 243L1427 227L1416 222L1405 223L1403 227L1407 231L1407 236L1404 243L1397 250L1389 253L1388 249L1395 236L1376 222L1364 218L1359 211L1359 202L1352 195L1342 191L1342 186L1348 175L1336 166L1327 154L1319 159L1314 158L1314 149L1318 140L1313 132L1301 122L1284 113L1265 119L1260 117L1266 105L1277 98L1278 95L1268 88L1243 54L1224 82L1221 93L1222 106L1212 107L1216 116L1214 128L1207 135L1196 138L1186 145L1173 170L1162 182L1157 184L1149 183L1145 179L1144 171L1155 144L1179 116L1199 101L1184 99L1173 103L1152 119L1148 120L1135 104L1129 91L1129 80L1142 62L1129 45ZM1112 435L1116 434L1117 438L1114 439ZM1111 357L1115 357L1116 360L1113 361ZM1385 309L1387 314L1385 330L1374 339L1363 341L1356 332L1353 332L1346 346L1319 375L1289 429L1280 441L1262 457L1241 468L1224 472L1196 470L1177 461L1178 459L1204 459L1228 454L1248 443L1266 426L1303 370L1333 342L1334 337L1329 332L1331 320L1339 298L1348 287L1352 285L1361 287L1366 291L1365 298L1378 302ZM850 305L867 298L868 295L865 292L867 289L875 285L885 287L896 303L903 327L903 332L897 336L898 342L910 350L927 367L966 426L984 443L1005 454L1025 459L1055 460L1039 469L1011 472L991 468L967 454L945 430L909 368L885 344L881 335L877 332L870 341L857 338L848 330L845 317ZM1419 251L1431 254L1439 266L1439 274L1430 282L1426 294L1431 324L1427 330L1418 307L1407 295L1393 288L1374 287L1376 279L1385 275L1390 267L1406 262ZM962 220L971 226L995 265L1016 286L1042 299L1079 304L1069 311L1050 313L1034 309L1014 298L996 280ZM1269 219L1243 268L1230 286L1216 299L1198 309L1186 312L1170 313L1153 307L1151 304L1153 302L1184 300L1214 286L1233 267L1257 230ZM1350 208L1340 219L1334 220L1319 233L1319 238L1326 244L1326 253L1320 261L1303 273L1289 289L1257 350L1240 370L1222 381L1207 384L1184 382L1171 378L1157 370L1190 368L1209 364L1229 355L1246 342L1265 319L1301 255L1319 228L1335 214L1339 207L1348 206ZM883 207L886 205L893 206L896 213L910 224L918 234L962 313L989 345L1010 359L1025 365L1073 370L1057 379L1035 384L1014 382L996 373L980 357L971 343L943 287L927 270L915 263L908 255L906 247L915 234L900 220L890 217ZM1310 164L1312 166L1310 179L1314 183L1313 190L1304 197L1293 200L1278 209L1275 199L1282 186L1287 181L1291 183L1282 198L1302 190L1303 183L1297 178L1301 170ZM921 162L928 167L934 176L928 182L930 189L939 192L943 196L949 190L954 198L953 208L941 200L931 198L918 189L917 184L920 180L918 170ZM1243 90L1255 102L1248 118L1250 133L1254 139L1260 142L1265 138L1274 144L1273 153L1269 158L1254 164L1250 159L1247 160L1228 183L1218 201L1208 207L1207 222L1190 242L1171 251L1160 251L1149 247L1143 236L1148 231L1163 228L1181 219L1195 204L1211 177L1230 162L1230 155L1237 142L1237 130L1229 115L1228 107L1232 95L1239 90ZM982 89L993 93L999 102L999 115L992 127L991 141L1000 156L1000 162L1018 177L1035 206L1045 217L1060 226L1081 231L1085 235L1086 240L1080 247L1070 251L1060 251L1045 246L1029 232L1021 219L1020 207L1010 200L1001 183L987 168L982 159L978 158L972 163L961 158L956 152L954 146L956 140L959 137L964 137L966 140L971 139L980 127L980 116L973 101Z"/></svg>
   <p class="sub r" style="--d:1s">UNDANGAN PERNIKAHAN</p>
   <h1 class="r" style="--d:1.4s">Lia &amp; Andre</h1>
   <p class="r" style="--d:1.9s">Sabtu, 16 Januari 2027</p>
@@ -139,18 +131,19 @@ label{font-size:.95rem}
 <section class="dark" style="padding-top:0"><div class="w">
  <h2 class="r">Tanda Kasih</h2>
  <p class="r">Doa restu Anda adalah hadiah terbaik. Jika ingin berbagi tanda kasih, dapat melalui:</p>
- <div class="rek p"><span>Bank BCA</span><b>1234567890</b><span>a.n. Kamalia Lubis</span><br><button class="btn o" data-c="1234567890">Salin nomor</button></div>
- <div class="rek p" style="--d:.2s"><span>Bank BRI</span><b>0987654321012</b><span>a.n. Andre Fauzan Nasution</span><br><button class="btn o" data-c="0987654321012">Salin nomor</button></div>
+ <div class="rek p"><span>Bank BRI</span><b>540201021269531</b><span>a.n. Kamelia</span><br><button class="btn o" data-c="540201021269531">Salin nomor</button></div>
+ <div class="rek p" style="--d:.2s"><span>Bank BNI</span><b>1759522290</b><span>a.n. Andre Fauzan Nasution</span><br><button class="btn o" data-c="1759522290">Salin nomor</button></div>
 </div></section>
 
 <section class="light"><div class="w">
- <h2 class="r">Konfirmasi Kehadiran</h2>
- <p class="r">Kabari kami melalui WhatsApp agar kami dapat menyiapkan penyambutan terbaik.</p>
+ <h2 class="r">Konfirmasi &amp; Ucapan</h2>
+ <p class="r">Konfirmasi kehadiran Anda dan sampaikan ucapan serta doa untuk kedua mempelai.</p>
  <form id="f"><label>Nama<input id="n" required></label>
   <label>Kehadiran<select id="k"><option>Hadir</option><option>Tidak dapat hadir</option></select></label>
   <label>Jumlah tamu<input id="j" type="number" min="1" value="1"></label>
   <label>Ucapan &amp; doa<textarea id="u" rows="3"></textarea></label>
-  <button class="btn" type="submit">Kirim lewat WhatsApp</button></form>
+  <button class="btn" type="submit">Kirim</button></form>
+ <h3 class="script" style="font-size:2.2rem;margin-top:34px">Ucapan &amp; Doa</h3><div id="wl"></div>
 </div></section>
 
 <section class="dark"><div class="w">
@@ -162,10 +155,11 @@ label{font-size:.95rem}
 <div class="band bB"></div>
 </main>
 
-<button id="mu" aria-label="Putar atau jeda musik">♪</button><div class="toast" id="ts">Nomor disalin</div>
+<button id="mu" aria-label="Putar atau jeda musik"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h7V3z"/></svg></button><div class="toast" id="ts">Nomor disalin</div>
 <div id="lb"><button class="x" aria-label="Tutup">×</button><button class="pv" aria-label="Sebelumnya">‹</button><img alt=""><button class="nx" aria-label="Berikutnya">›</button></div>
 <audio id="au" loop preload="auto" src="lagu.mp3"></audio>
 
+<script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(h)$('#gn').textContent=h.replace(/\b\w/g,c=>c.toUpperCase())}catch(e){}
@@ -173,9 +167,11 @@ let pend=$$('.r,.p');
 function chk(){pend=pend.filter(el=>{if(el.getBoundingClientRect().top<innerHeight*.92){el.classList.add('in');return false}return true})}
 addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();setInterval(chk,400);
 const au=$('#au'),mu=$('#mu');
-function play(){au.play().then(()=>mu.classList.add('spin')).catch(()=>{})}
+function msg(s){const t=$('#ts');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',4500)}
+function play(){au.play().then(()=>{mu.classList.add('spin');mu.style.opacity=1}).catch(()=>msg('Ketuk tombol musik di pojok kanan bawah untuk memutar lagu'))}
+au.addEventListener('error',()=>msg('File lagu.mp3 tidak ditemukan. Pastikan satu folder dengan index.html'));
 $('#open').onclick=()=>{document.body.classList.remove('lock');mu.style.display='block';play();$('#main').scrollIntoView({behavior:'smooth'})};
-mu.onclick=()=>{if(au.paused)play();else{au.pause();mu.classList.remove('spin')}};
+mu.onclick=()=>{if(au.paused)play();else{au.pause();mu.classList.remove('spin');mu.style.opacity=.55}};
 const T=new Date('2027-01-16T09:00:00+07:00'),cb=$$('#cd b');
 function tick(){let d=Math.max(0,T-Date.now())/1000;[86400,3600,60,1].forEach((u,i)=>{cb[i].textContent=Math.floor(d/u);d%=u})}tick();setInterval(tick,1000);
 $$('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c)}catch(e){}const t=$('#ts');t.style.display='block';setTimeout(()=>t.style.display='none',1600)});
@@ -184,8 +180,16 @@ function show(i){ci=(i+imgs.length)%imgs.length;$('#lb img').src=imgs[ci].src;lb
 imgs.forEach((im,i)=>im.onclick=()=>show(i));
 $('#lb .x').onclick=()=>lb.classList.remove('on');$('#lb .pv').onclick=()=>show(ci-1);$('#lb .nx').onclick=()=>show(ci+1);
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1)});
-const API="https://script.google.com/macros/s/AKfycbytX_qVQ4_gqnQlzemP91I43Za-ZHp0lG--YTRZcnM5osz2UA27uu4QRTIl78_J4451CA/exec"; // contoh: https://script.google.com/macros/s/XXXX/exec
-$('#f').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button'),b=new URLSearchParams({nama:$('#n').value,status:$('#k').value,jumlah:$('#j').value,ucapan:$('#u').value});
-if(API.startsWith('GANTI')){alert('Alamat Google Sheet belum diisi di index.html');return}
-btn.disabled=true;try{await fetch(API,{method:'POST',mode:'no-cors',body:b});alert('Terima kasih, konfirmasi Anda sudah tercatat.');e.target.reset()}catch(err){alert('Gagal mengirim, silakan coba lagi.')}btn.disabled=false};
+const API=(window.CFG&&window.CFG.API)||"";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let wishes=[];
+function render(){const l=wishes.filter(x=>x.ucapan),w=$('#wl');
+w.innerHTML=l.length?l.map(x=>`<div class="wish"><b>${esc(x.nama)}</b><span class="tag">${esc(x.status)}</span><p>${esc(x.ucapan)}</p></div>`).join(''):'<p class="par">Jadilah yang pertama mengucapkan doa.</p>'}
+async function loadW(){if(!API)return;try{const r=await fetch(API);const d=await r.json();if(Array.isArray(d)){wishes=d;render()}}catch(e){}}
+render();loadW();setInterval(loadW,60000);
+$('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button'),d={nama:$('#n').value.trim(),status:$('#k').value,jumlah:$('#j').value,ucapan:$('#u').value.trim()};
+if(!API){alert('Alamat Google Sheet belum diisi di config.js');return}
+btn.disabled=true;btn.textContent='Mengirim...';
+try{await fetch(API,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});wishes=[d,...wishes];render();f.reset();msg('Terima kasih, ucapan Anda sudah terkirim')}catch(err){alert('Gagal mengirim, silakan coba lagi.')}
+btn.disabled=false;btn.textContent='Kirim'};
 </script></body></html>
